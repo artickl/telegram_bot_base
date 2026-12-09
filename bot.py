@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 
+# /// script#
+# requires-python = ">=3.11"
+# dependencies = [
+#     "python-dotenv",
+#     "python-telegram-bot>=20.0",
+#     "yt-dlp[default]",
+# ]
+# ///
+
 import logging
 import argparse
 from pickle import NONE
@@ -8,6 +17,7 @@ from telegram.ext import (
     filters,
     MessageHandler,
     ApplicationBuilder,
+    ContextTypes,
     CommandHandler,
     CallbackContext,
 )
@@ -32,13 +42,13 @@ async def error(update: Update, context: CallbackContext):
     pass
 
 
-async def start(update: Update, context: CallbackContext.DEFAULT_TYPE):
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await context.bot.send_message(
         chat_id=update.effective_chat.id, text="I'm a bot, please talk to me!"
     )
 
 
-async def echo(update: Update, context: CallbackContext.DEFAULT_TYPE):
+async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await context.bot.send_message(
         chat_id=update.effective_chat.id, text=update.message.text
     )
@@ -51,7 +61,7 @@ async def caps(update: Update, context: CallbackContext):
     )
 
 
-async def carwash(update: Update, context: CallbackContext.DEFAULT_TYPE):
+async def carwash(update: Update, context: ContextTypes.DEFAULT_TYPE):
     logging.info('Carwash command started')
     from plugin.carwashforecast.whenshouldiwashthecar import (check_weather, wash_or_not_to_wash, prettify_wash)
 
@@ -73,7 +83,7 @@ async def carwash(update: Update, context: CallbackContext.DEFAULT_TYPE):
         chat_id=update.effective_chat.id, text=pretty
     )
 
-async def ytmp3(update: Update, context: CallbackContext.DEFAULT_TYPE):
+async def ytmp3(update: Update, context: ContextTypes.DEFAULT_TYPE):
     #TODO: download yt video from link, get audio only and send file back
     logging.info('yt command started')
     from plugin.u2ber.u2ber_downloader import (u2ber_download)
@@ -99,7 +109,7 @@ async def ytmp3(update: Update, context: CallbackContext.DEFAULT_TYPE):
     )
 
 
-async def tts(update: Update, context: CallbackContext.DEFAULT_TYPE):
+async def tts(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Text to speech command handler."""
     logging.info('TTS command started')
     logging.info('TTS message acknowledgement')
@@ -128,7 +138,7 @@ async def tts(update: Update, context: CallbackContext.DEFAULT_TYPE):
         audio=open(ttsfile, 'rb')
     )
 
-async def ttsaz(update: Update, context: CallbackContext.DEFAULT_TYPE):
+async def ttsaz(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Text to speech command handler."""
     logging.info('TTS command started')
     logging.info('TTS message acknowledgement')

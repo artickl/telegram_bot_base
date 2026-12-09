@@ -11,7 +11,10 @@ screen -list \
     done
 
 cd "$(dirname "$0")"
-screen -S $screen_name -dm bash -c "source tbb/bin/activate; python3 app.py; sleep 10;"
+uv add python-telegram-bot python-dotenv "yt-dlp[default]"
+uv lock --upgrade
+uv sync
+screen -S $screen_name -dm bash -c "uv run app.py; sleep 10;"
 
 screen -list \
     | grep $screen_name \
